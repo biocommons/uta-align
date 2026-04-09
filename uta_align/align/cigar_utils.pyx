@@ -15,8 +15,7 @@ from pysam.libchtslib          cimport bam_get_cigar, bam1_t
 
 
 cdef extern from "Python.h":
-    ctypedef struct PySliceObject
-    int PySlice_GetIndicesEx(PySliceObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop,
+    int PySlice_GetIndicesEx(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop,
                                                    Py_ssize_t *step, Py_ssize_t *slicelen) except -1
 
 
@@ -219,7 +218,7 @@ cdef class CigarSequence(object):
         cdef Py_ssize_t start, stop, step, slicelen
         cdef Py_ssize_t i, j
 
-        PySlice_GetIndicesEx(<PySliceObject*>sliceobj, other.cigar_len, &start, &stop, &step, &slicelen)
+        PySlice_GetIndicesEx(<PyObject*>sliceobj, other.cigar_len, &start, &stop, &step, &slicelen)
 
         self._alloc_buf(self.cigar_len + slicelen)
 
